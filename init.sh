@@ -1,5 +1,8 @@
 #!/bin/bash
-# local.mrpack
+# Setup:
+# 1. Put this script inside the folder you want to create the server
+# 2. Put in the same folder your modpack named as "local.mrpack"
+# 3. Give permissions to this script and run it ("chmod +x init.sh")
 
 set -e
 cd "$(dirname "$0")"

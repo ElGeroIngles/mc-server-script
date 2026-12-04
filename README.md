@@ -1,0 +1,36 @@
+# MC Server Script
+A shell script to automate the proccess of creating a modded minecraft server using [mrpack4server](https://github.com/Patbox/mrpack4server).
+
+## Usage
+Download the script and cd into the project:
+```zsh
+git clone https://github.com/ElGeroIngles/mc-server-script.git
+cd mc-server-script
+```
+Then, drop your `.mrpack` file inside this folder and rename it to `local.mrpack`.
+After that, give the script permissions and run it:
+```zsh
+chmod +x init.sh
+./init.sh
+```
+
+## To-Do:
+* [ ] Add support for CurseForge modpacks using [cursetomod](https://github.com/Arimodu/curseforge-to-modrinth-cli)
+* [ ] Option for the download menu to download the recommended server jar depending of the version of minecraft
+* [ ] Add checks for the RAM allocation
+
+## Bug Report/Suggestions
+If you have found any bugs or have any suggestion, please create an issue [here](https://github.com/ElGeroIngles/mc-server-script/issues).
+
+## Links
+<div align="center"><center>
+
+[![youtube-plural](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/youtube-plural_vector.svg)](https://www.youtube.com/@EclipseStudiosMC)
+[![discord-plural](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-plural_vector.svg)](https://discord.gg/4pYjW9btNc)
+[![modrinth](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/modrinth_vector.svg)](https://modrinth.com/organization/eclipse-studios)
+[![github-plural](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/github-plural_vector.svg)](https://github.com/Eclipse-Studios)
+[![patreon-plural](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/patreon-plural_vector.svg)](https://www.patreon.com/EclipseStudios447)
+[![curseforge](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/curseforge_vector.svg)](https://www.curseforge.com/members/elgeroingles/projects)
+[![planet_minecraft](https://gist.githubusercontent.com/ElGeroIngles/860767aa976892908afff9f2c4b9648f/raw/eda5e7344a38837c32e34a1c0f8a4de180d38d5c/planet_minecraft_cozy.svg)](https://www.planetminecraft.com/member/elgeroingles/)
+
+</center></div>
