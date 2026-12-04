@@ -9,9 +9,14 @@ cd mc-server-script
 ```
 Then, drop your `.mrpack` file inside this folder and rename it to `local.mrpack`.
 After that, give the script permissions and run it:
+### Linux/Mac
 ```zsh
 chmod +x init.sh
 ./init.sh
+```
+### Windows
+```bash
+init.bat
 ```
 
 ## To-Do:

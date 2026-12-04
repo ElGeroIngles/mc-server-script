@@ -15,6 +15,12 @@ if ! java -version >/dev/null 2>&1; then
     exit 1
 fi
 
+# Check that the modpack is in the folder
+if [ ! -f "local.mrpack" ]; then
+    echo "Error: local.mrpack was not found in this folder" >&2
+    exit 1
+fi
+
 # Download mrpack4server
 REPO="Patbox/mrpack4server"
 API="https://api.github.com/repos/$REPO/releases/latest"
