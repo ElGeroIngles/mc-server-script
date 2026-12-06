@@ -2,6 +2,7 @@
 # Setup:
 # 1. Put this script inside the folder you want to create the server
 # 2. Put in the same folder your modpack named as "local.mrpack"
+#    (or a CurseForge modpack in .zip format: it will be converted for you)
 # 3. Give permissions to this script and run it ("chmod +x init.sh")
 
 set -e
@@ -17,8 +18,43 @@ fi
 
 # Check that the modpack is in the folder
 if [ ! -f "local.mrpack" ]; then
-    echo "Error: local.mrpack was not found in this folder" >&2
-    exit 1
+    echo "local.mrpack was not found in this folder." >&2
+    echo "Checking if the modpack is a .zip file..." >&2
+
+    # Collect every .zip file of the folder
+    zips=()
+    for f in *.zip; do
+        if [ -e "$f" ]; then
+            zips+=("$f")
+        fi
+    done
+
+    if [ "${#zips[@]}" -eq 0 ]; then
+        echo "Error: no modpack was found in this folder" >&2
+        exit 1
+    elif [ "${#zips[@]}" -gt 1 ]; then
+        echo "Error: more than one .zip file was found. Leave only the modpack and rerun the script" >&2
+        exit 1
+    fi
+
+    zip_path="${zips[0]}"
+
+    if ! command -v cursetomod >/dev/null 2>&1; then
+        echo "No cursetomod installation found. Install cursetomod and rerun the script: https://github.com/Arimodu/curseforge-to-modrinth-cli" >&2
+        exit 1
+    fi
+
+    echo "Modpack $zip_path found, converting it into a .mrpack file..." >&2
+    cursetomod "$zip_path" local.mrpack
+
+    # Only delete the old .zip if the conversion really produced the new file
+    if [ ! -f "local.mrpack" ]; then
+        echo "Error: the conversion failed, keeping the .zip" >&2
+        exit 1
+    fi
+
+    echo "Modpack conversion done!" >&2
+    rm "$zip_path"
 fi
 
 # Download mrpack4server
@@ -75,16 +111,16 @@ echo "Downloading $file..."
 if curl -fL -o "$file.part" "$url"; then
     mv "$file.part" "$file" || exit 1
     echo "$file was downloaded successfully"
-    mv $file $JAR
+    mv "$file" "$JAR"
 else
     rm -f "$file.part"
-    echo "Error: the downloaded failed" >&2
+    echo "Error: the download failed" >&2
     exit 1
 fi
 
 # Create the server start script
-
 read -r -p "How much RAM do you want to allocate? (Recommended: 4G) " RAM
+RAM=${RAM:-4G}
 
 cat > start.sh <<EOF
 java -Xmx$RAM -Xms$RAM -jar $JAR nogui

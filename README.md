@@ -21,9 +21,9 @@ init.bat
 ```
 
 ## To-Do:
-* [ ] Add support for CurseForge modpacks using [cursetomod](https://github.com/Arimodu/curseforge-to-modrinth-cli)
+* [x] Add support for CurseForge modpacks using [cursetomod](https://github.com/Arimodu/curseforge-to-modrinth-cli)
+* [x] Add checks for the RAM allocation
 * [ ] Option for the download menu to download the recommended server jar depending of the version of minecraft
-* [ ] Add checks for the RAM allocation
 
 ## Bug Report/Suggestions
 If you have found any bugs or have any suggestion, please create an issue [here](https://github.com/ElGeroIngles/mc-server-script/issues).
