@@ -1,6 +1,10 @@
 # MC Server Script
 A shell script to automate the proccess of creating a modded minecraft server using [mrpack4server](https://github.com/Patbox/mrpack4server).
 
+## Credits
+- [mrpack4server](https://github.com/Patbox/mrpack4server): A tool to easily install and load mrpack/modrinth based modpacks.
+- [curseforge-to-modrinth-cli](https://github.com/Arimodu/curseforge-to-modrinth-cli): CLI tool to convert CurseForge modpacks (.zip) to Modrinth format (.mrpack).
+
 ## Usage
 Download the script and cd into the project:
 ```zsh
@@ -19,6 +23,13 @@ Or in Windows, just run it from the terminal or double click the `.bat` file:
 ```bash
 init.bat
 ```
+
+## How It Works
+1. The script looks for any `local.mrpack` modpack in the directory that is located.
+2. If it didn't found any `local.mrpack` modpack, it looks for curseforge modpacks (`.zip`), and if it founds one, it converts it into a modrinth modpack.
+3. Then, the user is asked what version of `mrpack4server` should be installed, and installs it.
+4. After that, the user gets to configure how much RAM to allocate and if it agrees to the EULA.
+5. If everything worked fine, it starts the Minecraft server.
 
 ## To-Do:
 * [x] Add support for CurseForge modpacks using [cursetomod](https://github.com/Arimodu/curseforge-to-modrinth-cli)
