@@ -8,13 +8,14 @@ git clone https://github.com/ElGeroIngles/mc-server-script.git
 cd mc-server-script
 ```
 Then, drop your `.mrpack` file inside this folder and rename it to `local.mrpack`.
-After that, give the script permissions and run it:
 ### Linux/Mac
+After that, give the script permissions and run it:
 ```zsh
 chmod +x init.sh
 ./init.sh
 ```
 ### Windows
+Or in Windows, just run it from the terminal or double click the `.bat` file:
 ```bash
 init.bat
 ```
